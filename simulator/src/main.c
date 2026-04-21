@@ -2,15 +2,12 @@
  * main.c -- RV32I simulator entry point.
  */
 
-#ifdef _WIN32
-    #include <windows.h>
-#endif
-
 #include <stdio.h>
-#include "log.h"
-#include "ram.h"
-#include "fsm.h"
-#include "cpu.h"
+#include "util/log.h"
+#include "util/platform.h"
+#include "mem/ram.h"
+#include "fsm/fsm.h"
+#include "cpu/cpu.h"
 
 #define SIM_MAX_CYCLES  1000000
 #define SIM_TRACE_REGS  0        /* Set to 1 to log every register write */
@@ -51,20 +48,17 @@ static int cpu_step(uint32_t cycle)
 
 static void dump_registers(void)
 {
-    LOG_INFO("──── Register dump ─────────────────────────");
+    LOG_INFO("---------------- Register dump ----------------");
     for (int i = 0; i < REG_BANK_SIZE; i++) {
         if (cpu.regs[i] != 0)
             LOG_INFO("  x%-2d = 0x%08X  (%d)", i, cpu.regs[i], (int32_t)cpu.regs[i]);
     }
     LOG_INFO("  PC  = 0x%08X", cpu.pc);
+    LOG_INFO("-----------------------------------------------");
 }
 
 int main(void)
 {
-    #ifdef _WIN32
-        SetConsoleOutputCP(CP_UTF8);
-    #endif
-    
     LOG_INFO("RV32I Simulator starting.");
 
     ram_init(&ram);
@@ -77,26 +71,32 @@ int main(void)
     uint32_t retired  = 0;
 
     while (cycles < SIM_MAX_CYCLES) {
-
         uint32_t pc_before = cpu.pc;
 
         if (cpu_step(cycles)) {
             retired++;
+
+            /* Check if FSM has validated the full sequence */
+            if (fsm.accepted_flag) {
+                LOG_VALID("MitM FSM: Protected program sequence fully recognized.");
+                LOG_VALID("Sequence Integrity Verified. Terminating Simulation.");
+                break; 
+            }
+
             if (cpu.pc == pc_before) {
                 LOG_WARN("Halt detected - PC stuck at 0x%08X.", cpu.pc);
                 break;
             }
         }
-
         cycles++;
     }
 
-    if (cycles == SIM_MAX_CYCLES)
+    if (cycles >= SIM_MAX_CYCLES) {
         LOG_WARN("Cycle limit (%d) reached.", SIM_MAX_CYCLES);
+    }
 
     LOG_INFO("Simulation complete. Cycles: %u | Instructions retired: %u", cycles, retired);
-
     dump_registers();
-
+    
     return 0;
 }

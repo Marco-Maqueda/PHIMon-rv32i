@@ -10,8 +10,8 @@
 #include <stdint.h>
 #include <string.h>
 #include "isa.h"
-#include "fsm.h"
-#include "log.h"
+#include "../fsm/fsm.h"
+#include "../util/log.h"
 
 #define REG_BANK_SIZE  32
 #define RESET_ADDRESS  0x00000000u

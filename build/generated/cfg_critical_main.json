@@ -1,0 +1,80 @@
+[
+  {
+    "addr": "0x08000034",
+    "jump": "0x0800005c",
+    "fail": "0x08000050",
+    "inputs": 0,
+    "outputs": 2,
+    "ninstr": 7,
+    "instr": [
+      {
+        "addr": "0x08000034",
+        "bytes": "0x13070500"
+      },
+      {
+        "addr": "0x08000038",
+        "bytes": "0x83270500"
+      },
+      {
+        "addr": "0x0800003c",
+        "bytes": "0xb385b740"
+      },
+      {
+        "addr": "0x08000040",
+        "bytes": "0x83274500"
+      },
+      {
+        "addr": "0x08000044",
+        "bytes": "0xb385f500"
+      },
+      {
+        "addr": "0x08000048",
+        "bytes": "0x03258500"
+      },
+      {
+        "addr": "0x0800004c",
+        "bytes": "0x6308b500"
+      }
+    ]
+  },
+  {
+    "addr": "0x08000050",
+    "jump": null,
+    "fail": null,
+    "inputs": 1,
+    "outputs": 0,
+    "ninstr": 3,
+    "instr": [
+      {
+        "addr": "0x08000050",
+        "bytes": "0x3385a540"
+      },
+      {
+        "addr": "0x08000054",
+        "bytes": "0x2324b700"
+      },
+      {
+        "addr": "0x08000058",
+        "bytes": "0x67800000"
+      }
+    ]
+  },
+  {
+    "addr": "0x0800005c",
+    "jump": null,
+    "fail": null,
+    "inputs": 1,
+    "outputs": 0,
+    "ninstr": 2,
+    "instr": [
+      {
+        "addr": "0x0800005c",
+        "bytes": "0x13050000"
+      },
+      {
+        "addr": "0x08000060",
+        "bytes": "0x67800000"
+      }
+    ]
+  }
+]

@@ -8,7 +8,7 @@
 #ifndef ISA_H
 #define ISA_H
 
-#include "helper.h"
+#include "../util/helper.h"
 
 #define OP_R_TYPE    0b0110011
 #define OP_I_ARITH   0b0010011
